@@ -1,0 +1,135 @@
+# Roblox AI Engine
+
+An independently developed, local-first platform that builds, tests and improves Roblox games with AI agents. A deterministic Python orchestrator plans the work, runs AI agents inside strict boundaries, and accepts nothing as done until automated checks and live Roblox Studio playtests have produced evidence for it.
+
+This repository is a **technical portfolio**. It documents the architecture, engineering decisions, validation results and progress. The engine's source code is private.
+
+![Engine Control Center: visual quality review with before/after captures](screenshots/control-center-visual-review.png)
+
+## What it does
+
+- **Turns a game brief into a playable Roblox game.** A structured game design becomes a task graph. Specialist agents for gameplay, world, UI, audio and art work through it. Each result is gated by formatting, linting, type checks, unit tests and a Studio playtest.
+- **Reuses before it generates.** A versioned resource library with hybrid (lexical and local-embedding) retrieval finds existing modules, assets and sounds before anything new is made.
+- **Produces original content deterministically.** Parameterised, seeded generators create 3D assets (headless Blender), sound effects and music, visual effects and animations. Audio recipes rebuild byte-identical files; 3D recipes rebuild the same geometry fingerprint.
+- **Tests games the way players meet them.** Live Studio sessions with one or two clients, device emulation, abuse probes against every remote, balance simulation, and visual before/after comparison.
+- **Keeps people in charge.** Uploads, publishing, listening and visual verdicts, and milestone approvals are reserved for a person. The engine records them as pending and never fills them in itself.
+
+## Development milestones
+
+| Version | Focus | Status |
+|---|---|---|
+| V1 (12 phases) | Environment, orchestrator, Blender pipeline, gameplay library, quality control | Complete |
+| V2 (M1 to M6) | Multi-agent orchestration, Studio playtests, Control Center, controlled self-improvement | Implemented; one self-improvement candidate awaits the owner's approval |
+| V3 (M1 to M7) | Game design intelligence, genres, visual polish, playtesting and balance, reusable library | Complete; some human sign-offs on sample games are open |
+| V4 M1, M2 | Resource library with hybrid retrieval; 3D asset factory | Approved |
+| V4 M3 to M5 | Audio, VFX and animation, gameplay systems factories | Conditionally approved: automated work accepted, listed human checks open |
+| V4 M7 | UI/UX factory | Approved for development progression only; manual checks open |
+| V4 M8 | Resource validation, security and QA | Conditionally approved for development progression only; documented gaps |
+| V4 M6 | Scope not set | **Not started**, deferred by the owner |
+| V4 M9 | Scope not set | **Not started** |
+
+Dates and details are in the [changelog](CHANGELOG.md).
+
+## Current status (December 2026)
+
+This table covers implemented work, and says what is still unverified. Nothing here has been released as a product.
+
+| Area | Status |
+|---|---|
+| Orchestration, quality control, Control Center, knowledge system | Implemented and verified (unit tests, live runs) |
+| Resource library and hybrid retrieval | Implemented and verified; retrieval top-1 accuracy is below target (79.5 % vs 85 %) |
+| 3D asset factory | Implemented and verified by automated gates; native Studio import of the latest batch awaits a person |
+| Original audio factory | Implemented and verified by automated signal checks; **awaiting human listening review**; nothing uploaded |
+| VFX and animation factory | Implemented; 66 of 71 resources passed a live Studio playtest; **awaiting human visual review** |
+| Gameplay systems factory | Implemented; 41 of 45 capabilities qualified as production; 4 remain foundations pending cross-server tests |
+| UI/UX factory | Implemented; 20 components, 7 themes, 5 genre templates with 0 high audit findings on 12 simulated device profiles; **awaiting human visual review and device testing** |
+| Resource validation and security | Implemented; 703 resources evaluated, levels set from evidence, 3 production-ready; Docker-contained execution not exercised in this milestone; **conditionally approved for development progression only** |
+
+The full matrix, with evidence for each line, is in [docs/capabilities.md](docs/capabilities.md).
+
+### Planned, not built
+
+- V4 M6 and V4 M9, once the owner sets their scope.
+- Retrieval top-1 accuracy at the 85 % target.
+- Cross-server saves and trading, verified in a published test place.
+- The second agent runner (Codex), which exists but stays disabled until it is approved.
+
+## Verified achievements
+
+| Result | Measured |
+|---|---|
+| Invalid calls against every remote of the gameplay systems lab | 3,165 calls on 39 remotes: 0 state changes, 0 server errors |
+| Single-player Studio scenarios for the gameplay systems | 36 of 36 expectations passed |
+| Visual effect families played and cleaned up in Studio | 24 of 24, with nothing left behind |
+| Original sounds passing every signal check | 112 of 112 |
+| Correct resource in the top five results, on a blind query set | 98.1 % |
+| Resources evaluated by the assurance layer | 703, with no blocking finding |
+| UI layout solve time (offline test runtime, not Roblox) | 0.11 ms median, 0.32 ms at the 95th percentile |
+
+One result went the other way: the two-player Studio run met all 48 gameplay expectations but **failed its performance check**, and stays recorded as failed until a clean rerun. Conditions and limits for every figure are in the [benchmarks](benchmarks/README.md).
+
+## Architecture at a glance
+
+```mermaid
+flowchart LR
+    Brief[Game brief] --> Design[Design contract]
+    Design --> Planner[Deterministic planner]
+    Planner --> Orchestrator
+    subgraph Engine["Engine (Python, no AI in the control path)"]
+        Orchestrator --> Scheduler
+        Scheduler --> Gates[Deterministic gates]
+        Gates --> QC[Quality control and evidence]
+    end
+    Scheduler -->|one bounded task| Agents[AI agents in isolated worktrees]
+    Agents -->|changes inside allowed paths| Gates
+    Library[(Resource library)] <--> Agents
+    Factories[Asset, audio, VFX, animation, gameplay and UI factories] --> Library
+    QC --> Studio[Roblox Studio playtests]
+    QC --> CC[Control Center]
+    Human((Person)) -->|approvals, verdicts, publishing| CC
+```
+
+More detail: [system architecture](architecture/system-architecture.md), [AI orchestration](architecture/ai-orchestration.md), [resource lifecycle](architecture/resource-lifecycle.md).
+
+## Technology
+
+Python 3.11 (standard library engine), PySide6, Luau (strict mode) with Rojo, StyLua, Selene, luau-lsp and Lune, headless Blender, numpy with a local CPU embedding model, ffmpeg, Docker for sandboxed test runs, Roblox Studio automation, Claude Code and Codex as agent runners, Git. See [docs/technology-stack.md](docs/technology-stack.md).
+
+## Selected engineering challenges
+
+- **Trusting AI output.** No agent result counts until its structured result line, the task's deterministic checks and source-hash-bound evidence agree. See [engineering decisions](docs/engineering-decisions.md).
+- **Evidence that cannot go stale silently.** Every quality result is tied to the hash of the source it ran on. Changing a library module marks every dependent game's Studio evidence as stale until it is rerun.
+- **Parallel agents without corrupted state.** One state manager, file leases with expiry, disposable worktrees with journalled merges, and process-tree cleanup through Windows job objects.
+- **Reproducible creative output.** Generators are seeded and parameterised. Rebuilds are compared by file bytes or geometry fingerprint, and near-duplicates are folded together by structural similarity.
+- **Human gates that code cannot forge.** Verdicts are bound to content hashes and recorded only at an interactive terminal. Forged or stale approvals are rejected and tested.
+
+## Validation
+
+[docs/testing-and-validation.md](docs/testing-and-validation.md) describes the gates: unit tests in Python and Luau, live Studio playtests, abuse probes, and balance and visual checks. [benchmarks/README.md](benchmarks/README.md) lists measured results with their conditions and limits. Figures in this repository come from recorded command output. Unverified or failed results are reported as such.
+
+## Screenshots
+
+| | |
+|---|---|
+| ![Playtest page](screenshots/control-center-playtest.png) | ![Tower-defense prototype in a Studio playtest](screenshots/defense-prototype-playtest.jpg) |
+| Control Center: playtest results, performance and balance findings. The run shown is recorded as failed. | A generated tower-defense prototype during an automated Studio playtest |
+
+![HUD before and after an automated polish round](screenshots/hud-before-after.png)
+
+*A clicker prototype before and after a bounded, automated polish round (V3, December 2026).*
+
+## How it is built
+
+This is an AI-assisted engineering project. I define the architecture, requirements and acceptance criteria. AI coding agents implement under that direction. Every milestone is checked against deterministic gates and live evidence, and I approve it before the next one starts. The process, including how this showcase is published, is described in [docs/development-process.md](docs/development-process.md).
+
+## Roadmap and history
+
+- [ROADMAP.md](ROADMAP.md): open verification work and what comes next.
+- [CHANGELOG.md](CHANGELOG.md): milestone history.
+- [SECURITY.md](SECURITY.md) and [docs/security-and-reliability.md](docs/security-and-reliability.md): security boundaries and reliability design.
+
+## Ownership and source availability
+
+Roblox AI Engine is an independent personal project. It is not affiliated with, sponsored by or endorsed by Roblox Corporation, Anthropic, OpenAI or any other company. Product names are used only to describe the tools the engine works with.
+
+Copyright © 2026 the project author. All rights reserved. The engine's source code is not published. The documentation and images in this repository are shared for evaluation and may not be redistributed or reused without permission. No open-source license is granted.

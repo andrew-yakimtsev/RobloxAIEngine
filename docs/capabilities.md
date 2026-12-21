@@ -1,0 +1,72 @@
+# Capabilities and verification status
+
+Each capability is in one of four states:
+
+- **Verified:** implemented, covered by automated tests, and exercised live where that applies.
+- **Awaiting human verification:** implemented and automatically checked, but it needs a person's check (listening, visual review, upload, sign-off) that has not happened yet.
+- **Under development / open:** known gaps or failed checks that still need work.
+- **Planned:** not started.
+
+Status as of 2026-12-21, at the end of V4 Milestone 8.
+
+## Engine and tooling
+
+| Capability | Status | Evidence |
+|---|---|---|
+| Task-graph orchestration with checkpoints, restore and recovery | Verified | Unit tests; live runs on training games |
+| Multi-agent scheduling: single-writer state, leases, worktrees, process-tree cleanup | Verified | Concurrency and multi-agent tests; live cancel |
+| Provider routing and subscription-only execution | Verified | Unit tests; live sign-in check |
+| Codex as a second agent runner | Implemented, **disabled** pending the owner's enablement approval | Bounded smoke test in a disposable copy |
+| Engine Control Center (desktop) | Verified | 42 desktop tests; screenshots |
+| Knowledge vault with capture and retrieval | Verified | Checker and tests |
+| Controlled self-improvement pipeline | Verified on real data; one candidate awaits the owner's approval | Pipeline demonstration and tests |
+
+## Game development
+
+| Capability | Status | Evidence |
+|---|---|---|
+| Design contracts with validation | Verified | Validator tests |
+| Multi-genre planning (9 genre profiles, 63 planner capabilities, no gaps) | Verified | Genre check |
+| Studio playtests: single and multi-client, device emulation | Verified | Live Studio runs |
+| Automated visual polish with before/after measurement | Verified | Capture sets and comparisons (screenshots) |
+| Balance simulation with tuning recommendations (never auto-applied) | Verified | Simulation tests |
+| Studio evidence for older genre prototypes | **Open:** stale after later library changes; rerun scheduled | Freshness check flags it |
+
+## Resource library and factories
+
+| Capability | Status | Evidence |
+|---|---|---|
+| Versioned resource library with trust, quarantine and validators | Verified | Library audit, negative tests |
+| Hybrid retrieval and reuse decisions | Verified; **top-1 accuracy below target** | Blind benchmark (see benchmarks) |
+| 3D asset factory (23 families, 163 factory assets) | Verified by automated gates | Build reports |
+| Native Studio import of the latest asset batch | **Awaiting human verification** | Import instructions prepared |
+| Original audio factory (112 sounds) | Signal checks verified; **awaiting human listening review**; nothing uploaded | Inventory report |
+| VFX factory (24 families) | 24 of 24 families played and cleaned up in Studio; **awaiting human visual review** | Live Studio evidence |
+| Animation factory (29 clips, 18 object motions) | Object motions and biped clips played live; 5 creature clips wait for skinned-rig imports; clips need uploads | Live Studio evidence |
+| Gameplay systems: 41 production capabilities | Verified in Lune tests and live Studio scenarios | 226 Lune tests; systems lab |
+| Gameplay systems: trading, checksummed saves, save retry, player lifecycle | **Foundation only**: verified with test doubles and one server; cross-server checks need a published test place | Tests; pending human item |
+| UI/UX factory: design system, 20 components, layout solver, audit, gamepad focus | Verified in Lune tests (every template on 10 simulated screen sizes, at standard and 150 % text with high contrast: 0 high findings; 0 medium at standard text). One desktop Studio playtest passed before the later hardening | 250 Lune tests; Studio probe |
+| UI resources (7 themes, 5 templates, 20 component definitions) | **Preview-only: awaiting human visual review**; phone, tablet and console layouts not yet tried on devices; the hardened Roblox runtime has no Studio run yet and is a foundation | Previews and audit report |
+| Two-player Studio performance check for the systems lab | **Open:** every expectation passed, but the performance check failed (one 5008 ms server frame); a clean rerun is required | Recorded as failed |
+
+## Resource validation and security (V4 M8)
+
+| Capability | Status | Evidence |
+|---|---|---|
+| Static validation of every resource kind, without executing content | Verified | 19 validators; 703 resources evaluated |
+| Certification levels bound to content, with automatic invalidation | Verified | 90 assurance tests with synthetic attack samples |
+| Central quarantine that every library gate refuses | Verified; **not operating-system isolation** | Tests including interrupted moves |
+| Deterministic repair with revalidation and rollback | Verified | Remediation tests |
+| AI-assisted repair | Implemented; **tested with simulated providers only** | No live model run yet |
+| Container isolation for unapproved Luau | Verified in V4 M1; **not rerun in M8** (13 tests skipped, Docker not running) | Deferred check |
+| Test coverage of gameplay modules | **Open:** 19 modules have no covering test, which also holds 157 models at experimental | Certificates |
+| Behaviour monitoring while code runs | **Partial:** time, memory and process limits only | Listed as an open gap |
+| Commercial licence terms for resources | **Awaiting the owner's decision**; no resource is marked eligible | Licensing review |
+
+Certification results: 3 production-ready, 462 validated, 9 foundation, 225 experimental, 4 quarantined.
+
+## Planned
+
+- V4 Milestone 9 and the deferred V4 Milestone 6 (scope set by the owner).
+- Raising retrieval top-1 accuracy to the 85 % target.
+- Cross-server persistence verification in a published test place, operated by a person.

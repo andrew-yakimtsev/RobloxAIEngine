@@ -1,0 +1,64 @@
+# Benchmarks and measured results
+
+Every figure here was recorded from command output during a milestone, on the development workstation (Windows 10, CPU only for retrieval). Conditions and limits are stated for each figure. Failed or unmet targets are included.
+
+## Retrieval and reuse
+
+| Measure | Result | Conditions |
+|---|---|---|
+| Recall@5, blind set 7 | 98.1 % | V4 M2 final pass, 2026-12-17; one run on a frozen commit; query set written before the change |
+| Top-1 accuracy, blind set 7 | **79.5 %, target 85 % not met** | Same run. An earlier blind set (blind 4, V4 M1) reached 86.1 %. Each new blind set is harder and is never tuned against. |
+| Top-3 accuracy, blind set 7 | 97.7 % | Same run |
+| Functional-duplicate detection | Recall 94.4 %, precision 73.9 % (6 false alarms, 1 miss) | Same run |
+| Query latency at 5,000 resources | 7 ms median | V4 M1, local embedding model on CPU |
+| Planner model calls on a fixed workload | 72 before the reuse rules, 63 after (measured) | V3 M6 workload benchmark |
+
+Known gap: on gameplay code, the local model cannot always separate cautious "adapt" decisions from queries that have no correct answer.
+
+## Content factories
+
+| Measure | Result | Conditions |
+|---|---|---|
+| Audio: sounds passing every signal check | 112 of 112 | V4 M3. Checks: structure, decode, format, duration, true peak, clipping, DC, silence, loudness, size, loop seams |
+| Audio: rebuild reproducibility | Byte-identical FLAC, Ogg, PNG and JSON | Rebuild test |
+| Audio: limiter use | 17 sounds, at most 3.4 dB (limit 4 dB) | V4 M3 build report |
+| Audio: human listening review | 0 of 112 reviewed so far | Pending: a person's check |
+| VFX families played and cleaned up in Studio | 24 of 24, with 0 leftovers | V4 M4 live Studio run |
+| VFX budgets under stress, high profile | Max 289/300 particles, 13/20 emitters, 6/8 lights | V4 M4 live Studio run |
+| VFX budgets under stress, mobile profile | Max 118/120 particles, 10/10 emitters, 0 lights | Same |
+| Effects, clips and motions passing a Studio playtest | 66 of 71 | 5 creature clips wait for skinned-rig imports |
+| 3D assets passing all automated gates | 163 of 163 factory assets | V4 M2; native Studio import of the latest batch is pending a person |
+
+## Gameplay systems (V4 M5)
+
+| Measure | Result | Conditions |
+|---|---|---|
+| Qualified capabilities | 45 (41 production, 4 foundation) | Library 1.7.0, 108 modules |
+| Lune unit tests | 226 in 35 files, passing | 2026-12-18 |
+| Single-player Studio scenarios | 36 of 36 expectations | Systems lab, live Studio |
+| Two-player Studio scenario | 48 of 48 expectations; **performance check failed** (one 5008 ms server frame, limit 250 ms) | A clean rerun is required; another Studio instance was open, which is suspected but not proven to be the cause |
+| Abuse pass | 39 remotes, 3,165 invalid calls, 0 state changes, 0 server errors | Live Studio |
+
+## UI/UX factory (V4 M7)
+
+| Measure | Result | Conditions |
+|---|---|---|
+| Layout solve time | Median 0.11 ms, 95th percentile 0.32 ms, maximum 0.45 ms | 1,050 solves in the offline Luau runtime. Not Roblox frame cost, which is unmeasured |
+| Layout audit time | Median 0.08 ms, 95th percentile 0.20 ms | Same |
+| Audit findings, 5 templates | 0 high, 3 medium | 12 simulated device profiles; the 3 medium findings are at 150 % text on a small phone |
+| Physical devices tested | 0 | Pending: a person's check |
+
+## Resource assurance (V4 M8)
+
+| Measure | Result | Conditions |
+|---|---|---|
+| Resources evaluated | 703, no blocking finding | 2026-12-21. A clean result means no known pattern was found, not that a resource is safe |
+| Certification levels | 3 production-ready, 462 validated, 9 foundation, 225 experimental, 4 quarantined | Same evaluation |
+| Full evaluation, cold and cached | 11.1 s and 5.0 s | Local tool time |
+| One resource and its dependents | 0.48 s | Local tool time |
+
+## Limits of these numbers
+
+- These are single-machine measurements, and most are one run.
+- Persistence is verified with test doubles and Studio memory only. Real DataStores and cross-server behaviour need a published test place.
+- Studio evidence for older genre prototypes predates later library changes, and it is not cited here until it is rerun.
