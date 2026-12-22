@@ -15,9 +15,9 @@ flowchart LR
 
 | Suite | Scope | Recorded size |
 |---|---|---|
-| Engine unit tests (Python) | Orchestrator, state, scheduler, QC, library, factories, self-improvement, security guards | 793 tests at V4 M10; the last full run skipped the 13 that need Docker, which last passed at V4 M9 |
+| Engine unit tests (Python) | Orchestrator, state, scheduler, QC, library, factories, self-improvement, security guards | 818 tests at V4 M11, none skipped in the last full run |
 | Desktop tests (PySide6, offscreen) | Control Center panels, resource library, background jobs, live-run policy, fixture guards | 62 |
-| Gameplay library tests (Lune) | 127 Luau modules, including negative and configuration tests; 19 modules have no covering test yet | 250 tests at V4 M10 |
+| Gameplay library tests (Lune) | 127 Luau modules, including negative and configuration tests; 21 modules have no passing test evidence yet | 250 tests at V4 M11 |
 | Game unit tests | Per-game logic, for example 316 in the largest sample game | Per game |
 | Environment check | Toolchain versions plus every suite above | 28 checks, about 15 minutes |
 

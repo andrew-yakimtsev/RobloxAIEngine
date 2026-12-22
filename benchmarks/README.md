@@ -74,3 +74,17 @@ Known gap: on gameplay code, the local model cannot always separate cautious "ad
 - These are single-machine measurements, and most are one run.
 - Persistence is verified with test doubles and Studio memory only. Real DataStores and cross-server behaviour need a published test place.
 - Studio evidence for older genre prototypes predates later library changes, and it is not cited here until it is rerun.
+
+## End-to-end builds (V4 M11)
+
+Two small test games, built one after the other by live agents within a fixed limit of 30 calls. A small sample on one PC: it shows the workflow runs, not a success rate.
+
+| Measure | First game | Second game |
+|---|---|---|
+| Agent calls (succeeded) | 18 (11) | 12 (8) |
+| Agent time | 57 min | 38 min |
+| Studio checks, first run | 11 of 22 | 18 of 27 |
+| Studio checks, after automatic repair | 22 of 22 | 27 of 27 |
+| Criteria that wait for a person | 4 of 25 | 6 of 28 |
+
+The second game was cheaper, but not only through reuse: defects found during the first build were fixed before the second.

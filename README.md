@@ -28,6 +28,7 @@ This repository is a **technical portfolio**. It documents the architecture, eng
 | V4 M8 | Resource validation, security and QA | Conditionally approved for development progression only; documented gaps |
 | V4 M9 | Self-expansion and resource reuse | Conditionally approved for development progression only; documented gaps |
 | V4 M10 | Control Center integration of the resource library | Conditionally approved for development progression only; documented gaps |
+| V4 M11 | End-to-end benchmarks and verification | Implemented; waits for the owner's decision. V4 is **not certified complete** |
 | V4 M6 | Scope not set | **Not started**, deferred by the owner |
 
 Dates and details are in the [changelog](CHANGELOG.md).
@@ -46,8 +47,8 @@ This table covers implemented work, and says what is still unverified. Nothing h
 | VFX and animation factory | Implemented; 66 of 71 resources passed a live Studio playtest; **awaiting human visual review** |
 | Gameplay systems factory | Implemented; 41 of 45 capabilities qualified as production; 4 remain foundations pending cross-server tests |
 | UI/UX factory | Implemented; 20 components, 7 themes, 5 genre templates with 0 high audit findings on 12 simulated device profiles; **awaiting human visual review and device testing** |
-| Resource validation and security | Implemented; 715 resources evaluated, levels set from evidence, 3 production-ready; **conditionally approved for development progression only** |
-| Self-expansion and reuse | Implemented and tested on three small fixture games built for the purpose; not yet used by a real game, and no Studio run; **conditionally approved for development progression only** |
+| Resource validation and security | Implemented; 717 resources evaluated, levels set from evidence, 5 production-ready; **conditionally approved for development progression only** |
+| Self-expansion and reuse | Implemented and tested on three small fixture games built for the purpose; one module written by a live agent is now used by two test games that passed their Studio checks; too few to state a success rate; **conditionally approved for development progression only** |
 
 The full matrix, with evidence for each line, is in [docs/capabilities.md](docs/capabilities.md).
 
