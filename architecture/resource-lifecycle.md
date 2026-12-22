@@ -55,7 +55,7 @@ flowchart LR
 
 ## Versioning in the gameplay library
 
-The gameplay library (127 Luau modules at version 1.9.1) uses pinned versions:
+The gameplay library (127 Luau modules at version 1.9.2) uses pinned versions:
 
 - Every module carries a release hash. Changing a module's source without a version bump fails the library check.
 - Each game has a lock file. A released change shows as drift until the game is explicitly upgraded, so library work never silently changes a shipped game.

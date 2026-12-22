@@ -21,7 +21,9 @@ Updated 2026-12-22. The owner decides the scope of each milestone, and nothing s
 - **V4 Milestone 8 (resource validation, security and QA):** implemented with documented gaps; conditionally approved for development progression only, not for production or commercial distribution.
 - **V4 Milestone 9 (self-expansion and resource reuse):** implemented with documented gaps; conditionally approved for development progression only, not for production. Still open: a blind discovery test and more live runs.
 - **V4 Milestone 10 (Control Center integration):** implemented with documented gaps; conditionally approved for development progression only, not for production. Known limits: no interactive 3D view, no effects preview outside Studio, and archiving hides a resource without stopping its reuse.
-- **V4 Milestone 11 (benchmarks and verification):** implemented; waits for the owner's decision. V4 is not certified complete: Milestone 6 has not started and human reviews are open.
+- **V4 Milestone 11 (benchmarks and verification):** conditionally approved for development progression only. V4 development is concluded but not certified: Milestone 6 has not started and human reviews are open.
+- **V5 (consumer experience and product redesign):** next phase, not started. The owner sets its scope.
+- **Agent isolation:** limit agents to the authorized game folder and add an operating-system boundary. Required before any distribution.
 - **V4 Milestone 6:** intentionally deferred by the owner; scope pending the owner's brief.
 - **Retrieval accuracy:** raise top-1 from 79.5 % to the 85 % target on a fresh blind set.
 - **Foundation capabilities:** promote trading, checksummed saves, save retry and player lifecycle only after recorded cross-server results.

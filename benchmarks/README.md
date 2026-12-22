@@ -52,7 +52,7 @@ Known gap: on gameplay code, the local model cannot always separate cautious "ad
 
 | Measure | Result | Conditions |
 |---|---|---|
-| Resources evaluated | 715, no blocking finding | 2026-12-21. A clean result means no known pattern was found, not that a resource is safe |
+| Resources evaluated | 717, no blocking finding | 2026-12-22. A clean result means no known pattern was found, not that a resource is safe |
 | Certification levels | 3 production-ready, 473 validated, 9 foundation, 226 experimental, 4 quarantined | Same evaluation |
 | Full evaluation, cold and cached | 11.1 s and 5.0 s | Local tool time, measured in V4 M8 on 703 resources |
 | One resource and its dependents | 0.48 s | Local tool time |
@@ -86,5 +86,7 @@ Two small test games, built one after the other by live agents within a fixed li
 | Studio checks, first run | 11 of 22 | 18 of 27 |
 | Studio checks, after automatic repair | 22 of 22 | 27 of 27 |
 | Criteria that wait for a person | 4 of 25 | 6 of 28 |
+
+The builds were not fully unattended. The operator fixed engine defects between runs, restored one agent's lost edits, reset one task record, cleared one wrong pause and drove the Studio runs. Both games have known visual flaws, and their original sounds are not audible yet.
 
 The second game was cheaper, but not only through reuse: defects found during the first build were fixed before the second.

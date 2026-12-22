@@ -28,8 +28,10 @@ This repository is a **technical portfolio**. It documents the architecture, eng
 | V4 M8 | Resource validation, security and QA | Conditionally approved for development progression only; documented gaps |
 | V4 M9 | Self-expansion and resource reuse | Conditionally approved for development progression only; documented gaps |
 | V4 M10 | Control Center integration of the resource library | Conditionally approved for development progression only; documented gaps |
-| V4 M11 | End-to-end benchmarks and verification | Implemented; waits for the owner's decision. V4 is **not certified complete** |
+| V4 M11 | End-to-end benchmarks and verification | Conditionally approved for development progression only; V4 is **not certified** and not production-ready |
 | V4 M6 | Scope not set | **Not started**, deferred by the owner |
+
+V4 development is concluded, with documented gaps and open verification. The next phase, V5 (consumer experience and product redesign), has not started.
 
 Dates and details are in the [changelog](CHANGELOG.md).
 
@@ -52,6 +54,10 @@ This table covers implemented work, and says what is still unverified. Nothing h
 
 The full matrix, with evidence for each line, is in [docs/capabilities.md](docs/capabilities.md).
 
+### Known security limit
+
+Agents' file changes are restricted, but their reads are not limited to one game, and there is no operating-system isolation around them. That is acceptable for local development by the owner. It must be closed before the engine is given to anyone else.
+
 ### Planned, not built
 
 - V4 M6, once the owner sets its scope.
@@ -68,7 +74,7 @@ The full matrix, with evidence for each line, is in [docs/capabilities.md](docs/
 | Visual effect families played and cleaned up in Studio | 24 of 24, with nothing left behind |
 | Original sounds passing every signal check | 112 of 112 |
 | Correct resource in the top five results, on a blind query set | 98.1 % |
-| Resources evaluated by the assurance layer | 715, with no blocking finding |
+| Resources evaluated by the assurance layer | 717, with no blocking finding |
 | Needs met from the library across three overlapping fixture games | 13 of 19 (a demonstration, not a field rate) |
 | UI layout solve time (offline test runtime, not Roblox) | 0.11 ms median, 0.32 ms at the 95th percentile |
 

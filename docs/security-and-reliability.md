@@ -39,6 +39,10 @@ flowchart TB
 | Runaway processes | Windows job objects end an agent's whole process tree on timeout, cancel or exit. |
 | Studio damage | QC refuses published places, holds an exclusive Studio lease, and proves the place matches the disk source. |
 
+## Known limit
+
+The controls above restrict what an agent may change and run. They are not isolation: an agent's reads are not limited to one game, and it runs as the local user. This is accepted for local development only, and must be closed before any distribution.
+
 ## Reliability
 
 - **Atomic state.** Each writer uses its own temp file and a retried replace, so state files are never half-written.
