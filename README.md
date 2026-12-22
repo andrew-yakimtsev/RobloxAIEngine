@@ -10,6 +10,7 @@ This repository is a **technical portfolio**. It documents the architecture, eng
 
 - **Turns a game brief into a playable Roblox game.** A structured game design becomes a task graph. Specialist agents for gameplay, world, UI, audio and art work through it. Each result is gated by formatting, linting, type checks, unit tests and a Studio playtest.
 - **Reuses before it generates.** A versioned resource library with hybrid (lexical and local-embedding) retrieval finds existing modules, assets and sounds before anything new is made.
+- **Grows its library from working games.** A new module stays in the game it was made for until that game passes its checks with it. A policy then shares it, asks a person, or refuses.
 - **Produces original content deterministically.** Parameterised, seeded generators create 3D assets (headless Blender), sound effects and music, visual effects and animations. Audio recipes rebuild byte-identical files; 3D recipes rebuild the same geometry fingerprint.
 - **Tests games the way players meet them.** Live Studio sessions with one or two clients, device emulation, abuse probes against every remote, balance simulation, and visual before/after comparison.
 - **Keeps people in charge.** Uploads, publishing, listening and visual verdicts, and milestone approvals are reserved for a person. The engine records them as pending and never fills them in itself.
@@ -25,8 +26,8 @@ This repository is a **technical portfolio**. It documents the architecture, eng
 | V4 M3 to M5 | Audio, VFX and animation, gameplay systems factories | Conditionally approved: automated work accepted, listed human checks open |
 | V4 M7 | UI/UX factory | Approved for development progression only; manual checks open |
 | V4 M8 | Resource validation, security and QA | Conditionally approved for development progression only; documented gaps |
+| V4 M9 | Self-expansion and resource reuse | Implemented with documented gaps; **awaiting the owner's approval** |
 | V4 M6 | Scope not set | **Not started**, deferred by the owner |
-| V4 M9 | Scope not set | **Not started** |
 
 Dates and details are in the [changelog](CHANGELOG.md).
 
@@ -43,13 +44,14 @@ This table covers implemented work, and says what is still unverified. Nothing h
 | VFX and animation factory | Implemented; 66 of 71 resources passed a live Studio playtest; **awaiting human visual review** |
 | Gameplay systems factory | Implemented; 41 of 45 capabilities qualified as production; 4 remain foundations pending cross-server tests |
 | UI/UX factory | Implemented; 20 components, 7 themes, 5 genre templates with 0 high audit findings on 12 simulated device profiles; **awaiting human visual review and device testing** |
-| Resource validation and security | Implemented; 703 resources evaluated, levels set from evidence, 3 production-ready; Docker-contained execution not exercised in this milestone; **conditionally approved for development progression only** |
+| Resource validation and security | Implemented; 715 resources evaluated, levels set from evidence, 3 production-ready; **conditionally approved for development progression only** |
+| Self-expansion and reuse | Implemented and tested on three small fixture games built for the purpose; not yet used by a real game, and no Studio run; **awaiting the owner's approval** |
 
 The full matrix, with evidence for each line, is in [docs/capabilities.md](docs/capabilities.md).
 
 ### Planned, not built
 
-- V4 M6 and V4 M9, once the owner sets their scope.
+- V4 M6, once the owner sets its scope.
 - Retrieval top-1 accuracy at the 85 % target.
 - Cross-server saves and trading, verified in a published test place.
 - The second agent runner (Codex), which exists but stays disabled until it is approved.
@@ -63,7 +65,8 @@ The full matrix, with evidence for each line, is in [docs/capabilities.md](docs/
 | Visual effect families played and cleaned up in Studio | 24 of 24, with nothing left behind |
 | Original sounds passing every signal check | 112 of 112 |
 | Correct resource in the top five results, on a blind query set | 98.1 % |
-| Resources evaluated by the assurance layer | 703, with no blocking finding |
+| Resources evaluated by the assurance layer | 715, with no blocking finding |
+| Needs met from the library across three overlapping fixture games | 13 of 19 (a demonstration, not a field rate) |
 | UI layout solve time (offline test runtime, not Roblox) | 0.11 ms median, 0.32 ms at the 95th percentile |
 
 One result went the other way: the two-player Studio run met all 48 gameplay expectations but **failed its performance check**, and stays recorded as failed until a clean rerun. Conditions and limits for every figure are in the [benchmarks](benchmarks/README.md).

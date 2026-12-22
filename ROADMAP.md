@@ -20,7 +20,7 @@ Updated 2026-12-21. The owner decides the scope of each milestone, and nothing s
 ## Next
 
 - **V4 Milestone 8 (resource validation, security and QA):** implemented with documented gaps; conditionally approved for development progression only, not for production or commercial distribution.
-- **V4 Milestone 9:** not started; scope pending the owner's brief.
+- **V4 Milestone 9 (self-expansion and resource reuse):** implemented with documented gaps; awaiting the owner's approval. Still open: use in a real game, a live agent run and Studio evidence.
 - **V4 Milestone 6:** intentionally deferred by the owner; scope pending the owner's brief.
 - **Retrieval accuracy:** raise top-1 from 79.5 % to the 85 % target on a fresh blind set.
 - **Foundation capabilities:** promote trading, checksummed saves, save retry and player lifecycle only after recorded cross-server results.

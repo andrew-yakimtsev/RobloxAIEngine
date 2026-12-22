@@ -7,7 +7,7 @@ Each capability is in one of four states:
 - **Under development / open:** known gaps or failed checks that still need work.
 - **Planned:** not started.
 
-Status as of 2026-12-21, at the end of V4 Milestone 8.
+Status as of 2026-12-21, with V4 Milestone 9 implemented and awaiting approval.
 
 ## Engine and tooling
 
@@ -53,20 +53,33 @@ Status as of 2026-12-21, at the end of V4 Milestone 8.
 
 | Capability | Status | Evidence |
 |---|---|---|
-| Static validation of every resource kind, without executing content | Verified | 19 validators; 703 resources evaluated |
+| Static validation of every resource kind, without executing content | Verified | 19 validators; 715 resources evaluated |
 | Certification levels bound to content, with automatic invalidation | Verified | 90 assurance tests with synthetic attack samples |
 | Central quarantine that every library gate refuses | Verified; **not operating-system isolation** | Tests including interrupted moves |
 | Deterministic repair with revalidation and rollback | Verified | Remediation tests |
 | AI-assisted repair | Implemented; **tested with simulated providers only** | No live model run yet |
-| Container isolation for unapproved Luau | Verified in V4 M1; **not rerun in M8** (13 tests skipped, Docker not running) | Deferred check |
+| Container isolation for unapproved Luau | Verified; rerun in V4 M9 with the assurance gates in place | 14 container tests, none skipped |
 | Test coverage of gameplay modules | **Open:** 19 modules have no covering test, which also holds 157 models at experimental | Certificates |
 | Behaviour monitoring while code runs | **Partial:** time, memory and process limits only | Listed as an open gap |
 | Commercial licence terms for resources | **Awaiting the owner's decision**; no resource is marked eligible | Licensing review |
 
-Certification results: 3 production-ready, 462 validated, 9 foundation, 225 experimental, 4 quarantined.
+Certification results: 3 production-ready, 473 validated, 9 foundation, 226 experimental, 4 quarantined.
+
+## Self-expansion and reuse (V4 M9)
+
+| Capability | Status | Evidence |
+|---|---|---|
+| Library-first answers to a game's needs, with work orders for missing parts | Verified on fixture games | 3 games, 19 needs: 13 reused, 6 newly made |
+| Policy-based promotion after the game passes its checks | Verified | 6 automatic, 1 held for a person; failed and duplicate candidates refused |
+| Extraction from a finished game with provenance | Verified for self-contained Luau modules only | 1 module extracted; other kinds go through their own library |
+| Rollback, holds for breaking versions, attempt limits | Verified in unit tests | Not needed in the demonstration |
+| Verified knowledge kept apart from hypotheses; contradiction check | Verified; compares only notes that state explicit claims | Unit tests |
+| Effect of library growth on older searches | **Open:** not measured; the words-only fallback lost one known match, the normal search did not | Found by the full gate |
+| Reuse in real games | **Open:** none has gone through the workflow yet | Listed as a limit |
+| Live agent run of the new promotion route; Studio run of the new modules | **Open** | Listed as gaps |
 
 ## Planned
 
-- V4 Milestone 9 and the deferred V4 Milestone 6 (scope set by the owner).
+- The deferred V4 Milestone 6 (scope set by the owner).
 - Raising retrieval top-1 accuracy to the 85 % target.
 - Cross-server persistence verification in a published test place, operated by a person.

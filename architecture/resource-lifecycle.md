@@ -31,6 +31,28 @@ Since V4 M8, one assurance layer sits over every library. It gives each resource
 - The libraries call the gates inside their own import, promotion, installation and release steps, so choosing another entry point does not skip them.
 - Licensing is a separate axis and never changes the technical level.
 
+## Growth from finished games
+
+Since V4 M9, the library grows only through games that work.
+
+```mermaid
+flowchart LR
+    N[Need in a game's spec] --> S{In the library?}
+    S -- yes --> I[Install and pin]
+    S -- near match --> C[Read and confirm] --> I
+    S -- no --> W[Work order] --> V[Validate, scoped to this game] --> I
+    I --> G{Game passes its checks<br/>and uses it?}
+    G -- yes --> P{Promotion policy}
+    G -- no --> K[Stays in this game]
+    P -- routine --> L[Shared library]
+    P -- sensitive --> H((Person decides))
+    P -- not eligible --> K
+```
+
+- The workflow calls no AI model. Missing parts become written work orders.
+- A game's own code is private by default. Nothing is extracted until its owner opens it.
+- A shared version can be withdrawn. Games that pinned it keep their copy.
+
 ## Versioning in the gameplay library
 
 The gameplay library (127 Luau modules at version 1.9.1) uses pinned versions:

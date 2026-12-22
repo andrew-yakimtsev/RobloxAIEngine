@@ -52,10 +52,21 @@ Known gap: on gameplay code, the local model cannot always separate cautious "ad
 
 | Measure | Result | Conditions |
 |---|---|---|
-| Resources evaluated | 703, no blocking finding | 2026-12-21. A clean result means no known pattern was found, not that a resource is safe |
-| Certification levels | 3 production-ready, 462 validated, 9 foundation, 225 experimental, 4 quarantined | Same evaluation |
-| Full evaluation, cold and cached | 11.1 s and 5.0 s | Local tool time |
+| Resources evaluated | 715, no blocking finding | 2026-12-21. A clean result means no known pattern was found, not that a resource is safe |
+| Certification levels | 3 production-ready, 473 validated, 9 foundation, 226 experimental, 4 quarantined | Same evaluation |
+| Full evaluation, cold and cached | 11.1 s and 5.0 s | Local tool time, measured in V4 M8 on 703 resources |
 | One resource and its dependents | 0.48 s | Local tool time |
+
+## Self-expansion (V4 M9)
+
+| Measure | Result | Conditions |
+|---|---|---|
+| Needs reused, by game | 2 of 5, 6 of 7, 5 of 7 | Three fixture games written to overlap, by the same author as the resources. Shows the mechanism, not a field rate |
+| Of the 13 reused | 8 made by another fixture game, 5 from the earlier library | Same |
+| Candidates | 10 attempts on 8 candidates: 7 passed, 2 failed, 1 duplicate refused | One failure was planted for the demonstration |
+| Validation time per candidate | Median 2.7 s | Local tool time, in a container |
+| Search | Of 8 needs another fixture game had met: 2 matched outright, 5 after a confirmation, 1 missed | The miss was a synonym |
+| Cost saving | Not claimed | The authoring session's usage is not recorded |
 
 ## Limits of these numbers
 
