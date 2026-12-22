@@ -31,7 +31,7 @@ This repository is a **technical portfolio**. It documents the architecture, eng
 | V4 M11 | End-to-end benchmarks and verification | Conditionally approved for development progression only; V4 is **not certified** and not production-ready |
 | V4 M6 | Scope not set | **Not started**, deferred by the owner |
 
-V4 development is concluded, with documented gaps and open verification. The next phase, V5 (consumer experience and product redesign), has not started.
+V4 development is concluded, with documented gaps and open verification. V5 (consumer experience and product redesign) has begun with an audit and an architecture; the redesigned app does not exist yet.
 
 Dates and details are in the [changelog](CHANGELOG.md).
 

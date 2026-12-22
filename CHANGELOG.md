@@ -2,6 +2,12 @@
 
 Milestone history of the private engine. Dates are completion dates. "Conditionally approved" means the owner accepted the automated work while the human checks it lists stay open.
 
+## V5: consumer experience
+
+| Milestone | Date | Summary | Status |
+|---|---|---|---|
+| M1 Product audit and consumer experience architecture | 2026-12-22 | All 23 pages of the desktop app and 37 engine capabilities audited; navigation, customer journeys, page designs, visual direction and a nine-milestone plan written; two interface prototypes measured, and the app stays on Qt Widgets. First code: a read-only layer that describes a game's state in plain words, without percentages the engine can't measure. The audit found two defects in how changes to finished games are handled; both are recorded and planned | Waits for the owner's review; no redesigned page exists yet |
+
 ## V4: content factories and hardening
 
 | Milestone | Date | Summary | Status |
