@@ -29,9 +29,11 @@ This repository is a **technical portfolio**. It documents the architecture, eng
 | V4 M9 | Self-expansion and resource reuse | Conditionally approved for development progression only; documented gaps |
 | V4 M10 | Control Center integration of the resource library | Conditionally approved for development progression only; documented gaps |
 | V4 M11 | End-to-end benchmarks and verification | Conditionally approved for development progression only; V4 is **not certified** and not production-ready |
+| V5 M1 | Product audit and consumer experience architecture | Conditionally approved for development progression only |
+| V5 M2 | Design system and application shell | Conditionally approved for development progression only; the owner's visual review and a screen reader check are open |
 | V4 M6 | Scope not set | **Not started**, deferred by the owner |
 
-V4 development is concluded, with documented gaps and open verification. V5 (consumer experience and product redesign) has begun with an audit and an architecture; the redesigned app does not exist yet.
+V4 development is concluded, with documented gaps and open verification. V5 (consumer experience and product redesign) has an audit, an architecture and a new application shell with a design system. The pages in it are transitional, and the owner has not reviewed the look yet.
 
 Dates and details are in the [changelog](CHANGELOG.md).
 
@@ -43,6 +45,7 @@ This table covers implemented work, and says what is still unverified. Nothing h
 |---|---|
 | Orchestration, quality control, knowledge system | Implemented and verified (unit tests, live runs) |
 | Control Center | Implemented; run views verified in live runs, resource library pages verified by automated tests only; **awaiting the owner's review on a real screen**; **conditionally approved for development progression only** |
+| Consumer shell and design system (V5 M2) | Implemented; verified by automated tests; **awaiting the owner's visual review**; **conditionally approved for development progression only** |
 | Resource library and hybrid retrieval | Implemented and verified; retrieval top-1 accuracy is below target (79.5 % vs 85 %) |
 | 3D asset factory | Implemented and verified by automated gates; native Studio import of the latest batch awaits a person |
 | Original audio factory | Implemented and verified by automated signal checks; **awaiting human listening review**; nothing uploaded |

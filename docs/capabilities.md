@@ -7,7 +7,7 @@ Each capability is in one of four states:
 - **Under development / open:** known gaps or failed checks that still need work.
 - **Planned:** not started.
 
-Status as of 2026-12-22, at the end of V4 development. V4 is not certified and not production-ready.
+Status as of 2026-12-22, after V5 Milestone 2. V4 is not certified and not production-ready.
 
 ## Engine and tooling
 
@@ -17,7 +17,7 @@ Status as of 2026-12-22, at the end of V4 development. V4 is not certified and n
 | Multi-agent scheduling: single-writer state, leases, worktrees, process-tree cleanup | Verified | Concurrency and multi-agent tests; live cancel |
 | Provider routing and subscription-only execution | Verified | Unit tests; live sign-in check |
 | Codex as a second agent runner | Implemented, **disabled** pending the owner's enablement approval | Bounded smoke test in a disposable copy |
-| Engine Control Center (desktop) | Verified by automated tests; **the V4 M10 pages await the owner's in-person review** | 62 desktop tests; screenshots |
+| Engine Control Center (desktop) | Verified by automated tests; **the V4 M10 pages and the new V5 shell await the owner's in-person review** | 106 desktop tests; screenshots |
 | Knowledge vault with capture and retrieval | Verified | Checker and tests |
 | Controlled self-improvement pipeline | Verified on real data; one candidate awaits the owner's approval | Pipeline demonstration and tests |
 

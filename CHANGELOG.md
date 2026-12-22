@@ -6,7 +6,8 @@ Milestone history of the private engine. Dates are completion dates. "Conditiona
 
 | Milestone | Date | Summary | Status |
 |---|---|---|---|
-| M1 Product audit and consumer experience architecture | 2026-12-22 | All 23 pages of the desktop app and 37 engine capabilities audited; navigation, customer journeys, page designs, visual direction and a nine-milestone plan written; two interface prototypes measured, and the app stays on Qt Widgets. First code: a read-only layer that describes a game's state in plain words, without percentages the engine can't measure. The audit found two defects in how changes to finished games are handled; both are recorded and planned | Conditionally approved for development progression only; the owner's design review is open and no redesigned page exists yet |
+| M2 Visual design system and application shell | 2026-12-22 | The desktop app opens in a new shell: Home, My Games, Asset Library, Settings and New game, in a dark and a light theme, with one set of components, keyboard use and a visible focus ring. The new pages show real records and are transitional; every earlier page stays available in a classic view. New tests found and fixed a crash in the focus ring | Conditionally approved for development progression only; the owner's visual review is open |
+| M1 Product audit and consumer experience architecture | 2026-12-22 | All 23 pages of the desktop app and 37 engine capabilities audited; navigation, customer journeys, page designs, visual direction and a nine-milestone plan written; two interface prototypes measured, and the app stays on Qt Widgets. First code: a read-only layer that describes a game's state in plain words, without percentages the engine can't measure. The audit found two defects in how changes to finished games are handled; both are recorded and planned | Conditionally approved for development progression only; the owner's design review is open |
 
 ## V4: content factories and hardening
 
