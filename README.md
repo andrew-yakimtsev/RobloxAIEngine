@@ -26,7 +26,8 @@ This repository is a **technical portfolio**. It documents the architecture, eng
 | V4 M3 to M5 | Audio, VFX and animation, gameplay systems factories | Conditionally approved: automated work accepted, listed human checks open |
 | V4 M7 | UI/UX factory | Approved for development progression only; manual checks open |
 | V4 M8 | Resource validation, security and QA | Conditionally approved for development progression only; documented gaps |
-| V4 M9 | Self-expansion and resource reuse | Implemented with documented gaps; **awaiting the owner's approval** |
+| V4 M9 | Self-expansion and resource reuse | Conditionally approved for development progression only; documented gaps |
+| V4 M10 | Control Center integration of the resource library | Conditionally approved for development progression only; documented gaps |
 | V4 M6 | Scope not set | **Not started**, deferred by the owner |
 
 Dates and details are in the [changelog](CHANGELOG.md).
@@ -37,7 +38,8 @@ This table covers implemented work, and says what is still unverified. Nothing h
 
 | Area | Status |
 |---|---|
-| Orchestration, quality control, Control Center, knowledge system | Implemented and verified (unit tests, live runs) |
+| Orchestration, quality control, knowledge system | Implemented and verified (unit tests, live runs) |
+| Control Center | Implemented; run views verified in live runs, resource library pages verified by automated tests only; **awaiting the owner's review on a real screen**; **conditionally approved for development progression only** |
 | Resource library and hybrid retrieval | Implemented and verified; retrieval top-1 accuracy is below target (79.5 % vs 85 %) |
 | 3D asset factory | Implemented and verified by automated gates; native Studio import of the latest batch awaits a person |
 | Original audio factory | Implemented and verified by automated signal checks; **awaiting human listening review**; nothing uploaded |
@@ -45,7 +47,7 @@ This table covers implemented work, and says what is still unverified. Nothing h
 | Gameplay systems factory | Implemented; 41 of 45 capabilities qualified as production; 4 remain foundations pending cross-server tests |
 | UI/UX factory | Implemented; 20 components, 7 themes, 5 genre templates with 0 high audit findings on 12 simulated device profiles; **awaiting human visual review and device testing** |
 | Resource validation and security | Implemented; 715 resources evaluated, levels set from evidence, 3 production-ready; **conditionally approved for development progression only** |
-| Self-expansion and reuse | Implemented and tested on three small fixture games built for the purpose; not yet used by a real game, and no Studio run; **awaiting the owner's approval** |
+| Self-expansion and reuse | Implemented and tested on three small fixture games built for the purpose; not yet used by a real game, and no Studio run; **conditionally approved for development progression only** |
 
 The full matrix, with evidence for each line, is in [docs/capabilities.md](docs/capabilities.md).
 
@@ -116,6 +118,14 @@ Python 3.11 (standard library engine), PySide6, Luau (strict mode) with Rojo, St
 |---|---|
 | ![Playtest page](screenshots/control-center-playtest.png) | ![Tower-defense prototype in a Studio playtest](screenshots/defense-prototype-playtest.jpg) |
 | Control Center: playtest results, performance and balance findings. The run shown is recorded as failed. | A generated tower-defense prototype during an automated Studio playtest |
+
+![Control Center: 3D assets with stored renders, status and details](screenshots/control-center-resources.png)
+
+*Browsing the resource library (V4 M10). Images are stored renders of real library assets; a resource without an image says so.*
+
+![Control Center overview: totals, checks, open human decisions, reuse and storage](screenshots/control-center-overview.png)
+
+*The overview page. Every figure is computed from engine records, including the 220 decisions still waiting for a person.*
 
 ![HUD before and after an automated polish round](screenshots/hud-before-after.png)
 

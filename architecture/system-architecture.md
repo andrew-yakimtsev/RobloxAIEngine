@@ -12,7 +12,7 @@ Roblox AI Engine runs locally on a Windows workstation. AI is used for creative 
 | Quality control | Collects evidence by stage, each result tied to a source hash | Python, a Luau test harness running inside Studio |
 | Libraries | Reusable Luau gameplay systems, 3D assets, audio, effects and animations | Luau, Blender, numpy, ffmpeg |
 | Knowledge | Verified, reusable facts and project state | Markdown vault (Obsidian-compatible), JSON state |
-| Control Center | Shows engine state and passes operator intent to the engine service; holds no policy of its own | PySide6 desktop application |
+| Control Center | Shows engine state and the resource library, starts background generation jobs, and passes operator intent to the engine service; holds no policy of its own | PySide6 desktop application |
 
 ```mermaid
 flowchart TB
@@ -68,7 +68,7 @@ All state lives in the repository and local caches: task state, evidence, the li
 
 ## Architectural invariants
 
-The architecture is held in place by 33 documented invariants. Each is enforced in code and covered by a test. Examples:
+The architecture is held in place by 35 documented invariants. Each is enforced in code and covered by a test. Examples:
 
 - At most one engine run per game, and a configured maximum of agent processes.
 - State files are never half-written, and concurrent writers never fail.
@@ -77,5 +77,6 @@ The architecture is held in place by 33 documented invariants. Each is enforced 
 - An agent's whole process tree ends on timeout, cancel or engine exit.
 - Front ends change engine state only through the engine service.
 - The GUI never shows invented results. Unavailable data is labelled unavailable.
+- No front end records a person's decision, and a cancelled job never leaves a half-registered resource.
 
 See [AI orchestration](ai-orchestration.md) and [resource lifecycle](resource-lifecycle.md) for the two most involved subsystems.

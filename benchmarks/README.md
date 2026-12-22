@@ -65,7 +65,8 @@ Known gap: on gameplay code, the local model cannot always separate cautious "ad
 | Of the 13 reused | 8 made by another fixture game, 5 from the earlier library | Same |
 | Candidates | 10 attempts on 8 candidates: 7 passed, 2 failed, 1 duplicate refused | One failure was planted for the demonstration |
 | Validation time per candidate | Median 2.7 s | Local tool time, in a container |
-| Search | Of 8 needs another fixture game had met: 2 matched outright, 5 after a confirmation, 1 missed | The miss was a synonym |
+| Search | Of 8 needs another fixture game had met: 2 matched outright, 5 after a confirmation, 1 missed | The missed need shared almost no words with the resource |
+| Search as the library grows: right answer first | 83.7 % before, 89.2 % after the final hardening (369 queries on the real library). With 1,050 synthetic look-alikes added: 73.8 % before, 84.7 % after | The query sets were seen during tuning, so this is not a blind result. Proposals where nothing fits rose from 12 to 17 of 99 on the frozen lists |
 | Cost saving | Not claimed | The authoring session's usage is not recorded |
 
 ## Limits of these numbers

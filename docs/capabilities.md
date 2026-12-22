@@ -7,7 +7,7 @@ Each capability is in one of four states:
 - **Under development / open:** known gaps or failed checks that still need work.
 - **Planned:** not started.
 
-Status as of 2026-12-21, with V4 Milestone 9 implemented and awaiting approval.
+Status as of 2026-12-22, with V4 Milestone 10 conditionally approved for development progression only.
 
 ## Engine and tooling
 
@@ -17,7 +17,7 @@ Status as of 2026-12-21, with V4 Milestone 9 implemented and awaiting approval.
 | Multi-agent scheduling: single-writer state, leases, worktrees, process-tree cleanup | Verified | Concurrency and multi-agent tests; live cancel |
 | Provider routing and subscription-only execution | Verified | Unit tests; live sign-in check |
 | Codex as a second agent runner | Implemented, **disabled** pending the owner's enablement approval | Bounded smoke test in a disposable copy |
-| Engine Control Center (desktop) | Verified | 42 desktop tests; screenshots |
+| Engine Control Center (desktop) | Verified by automated tests; **the V4 M10 pages await the owner's in-person review** | 62 desktop tests; screenshots |
 | Knowledge vault with capture and retrieval | Verified | Checker and tests |
 | Controlled self-improvement pipeline | Verified on real data; one candidate awaits the owner's approval | Pipeline demonstration and tests |
 
@@ -58,7 +58,7 @@ Status as of 2026-12-21, with V4 Milestone 9 implemented and awaiting approval.
 | Central quarantine that every library gate refuses | Verified; **not operating-system isolation** | Tests including interrupted moves |
 | Deterministic repair with revalidation and rollback | Verified | Remediation tests |
 | AI-assisted repair | Implemented; **tested with simulated providers only** | No live model run yet |
-| Container isolation for unapproved Luau | Verified; rerun in V4 M9 with the assurance gates in place | 14 container tests, none skipped |
+| Container isolation for unapproved Luau | Verified; rerun in V4 M9 with the assurance gates in place | 14 container tests, none skipped (V4 M9); the isolation code has not changed since |
 | Test coverage of gameplay modules | **Open:** 19 modules have no covering test, which also holds 157 models at experimental | Certificates |
 | Behaviour monitoring while code runs | **Partial:** time, memory and process limits only | Listed as an open gap |
 | Commercial licence terms for resources | **Awaiting the owner's decision**; no resource is marked eligible | Licensing review |
@@ -74,9 +74,20 @@ Certification results: 3 production-ready, 473 validated, 9 foundation, 226 expe
 | Extraction from a finished game with provenance | Verified for self-contained Luau modules only | 1 module extracted; other kinds go through their own library |
 | Rollback, holds for breaking versions, attempt limits | Verified in unit tests | Not needed in the demonstration |
 | Verified knowledge kept apart from hypotheses; contradiction check | Verified; compares only notes that state explicit claims | Unit tests |
-| Effect of library growth on older searches | **Open:** not measured; the words-only fallback lost one known match, the normal search did not | Found by the full gate |
+| Effect of library growth on older searches | Measured; improved, but look-alikes still displace some answers. **Open:** no blind result since the change | Growth benchmark |
 | Reuse in real games | **Open:** none has gone through the workflow yet | Listed as a limit |
 | Live agent run of the new promotion route; Studio run of the new modules | **Open** | Listed as gaps |
+
+## Control Center resource library (V4 M10)
+
+| Capability | Status | Evidence |
+|---|---|---|
+| Browse, search, filter and inspect every resource category | Verified by automated tests on the real library | 715 registered resources in 11 categories, plus 61 shared configurations |
+| Previews from stored data | Verified for renders, textures, waveforms, pose sheets, object motion, UI sheets, code and notes. **Not available:** interactive 3D, effects outside Studio | Desktop tests |
+| Audible playback | **Unverified:** tests stop at the playback call | Awaits the owner's review |
+| Background generation jobs with cancel and retry | Verified for 3D assets in real builds; interface and library-needs jobs **not yet run from the app** | 4 assets built in a disposable copy, one cancelled and retried |
+| Guarded deletion, deprecation and archiving | Verified in tests. Archiving hides a resource but **doesn't stop its reuse** | Management tests |
+| Decisions reserved for a person | The app opens a terminal and records nothing itself; **completing a decision there is unverified** | Awaits the owner's review |
 
 ## Planned
 

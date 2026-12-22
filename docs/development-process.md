@@ -27,7 +27,7 @@ flowchart LR
 - Work stays inside the current milestone. The next one starts only on the owner's instruction.
 - Every figure in a report comes from a command, not from reading output.
 - Troubleshooting is bounded: three attempts or five minutes per issue, then the issue is documented.
-- Milestones end with a tag and a handoff document, so a fresh session can resume without rereading everything.
+- Milestones end with a handoff document, and a tag when the owner asks for one, so a fresh session can resume without rereading everything.
 
 ## Knowledge and context
 

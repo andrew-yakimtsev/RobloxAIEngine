@@ -63,7 +63,7 @@ The gameplay library (127 Luau modules at version 1.9.1) uses pinned versions:
 
 ## Retrieval
 
-Retrieval combines lexical ranking with a local embedding model (bge-small-en-v1.5, MIT licence, CPU) behind the same trust and validation gates. It is measured on frozen, blind query sets written before each change. See [benchmarks](../benchmarks/README.md) for the latest results, including the target that is not yet met.
+Retrieval combines lexical ranking with a local embedding model (bge-small-en-v1.5, MIT licence, CPU) behind the same trust and validation gates. It is measured on frozen query sets, and since V4 M9 also on the growing library with synthetic look-alikes added. The V4 M9 change has no blind result yet. See [benchmarks](../benchmarks/README.md) for the latest results, including the target that is not yet met.
 
 ## Content factories
 
