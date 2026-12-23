@@ -17,7 +17,7 @@ Status as of 2026-12-22, after V5 Milestone 3. V4 is not certified and not produ
 | Multi-agent scheduling: single-writer state, leases, worktrees, process-tree cleanup | Verified | Concurrency and multi-agent tests; live cancel |
 | Provider routing and subscription-only execution | Verified | Unit tests; live sign-in check |
 | Codex as a second agent runner | Implemented, **disabled** pending the owner's enablement approval | Bounded smoke test in a disposable copy |
-| Engine Control Center (desktop) | Verified by automated tests; **the V4 M10 pages, the V5 shell, and Home and My Games await the owner's in-person review** | 158 desktop tests; screenshots |
+| Engine Control Center (desktop) | Verified by automated tests; **the V4 M10 pages, the V5 shell, and Home and My Games await the owner's in-person review** | 159 desktop tests; screenshots |
 | Project management: create, rename, duplicate, archive, restore, delete with undo | Verified by automated tests on disposable projects; opening in Roblox Studio awaits a person | Service checks every action; refused while a run is active |
 | Knowledge vault with capture and retrieval | Verified | Checker and tests |
 | Controlled self-improvement pipeline | Verified on real data; one candidate awaits the owner's approval | Pipeline demonstration and tests |
