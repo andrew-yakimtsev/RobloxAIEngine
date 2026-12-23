@@ -31,7 +31,7 @@ This repository is a **technical portfolio**. It documents the architecture, eng
 | V4 M11 | End-to-end benchmarks and verification | Conditionally approved for development progression only; V4 is **not certified** and not production-ready |
 | V5 M1 | Product audit and consumer experience architecture | Conditionally approved for development progression only |
 | V5 M2 | Design system and application shell | Conditionally approved for development progression only; the owner's visual review and a screen reader check are open |
-| V5 M3 | Home and game management | Implemented and checked automatically; awaiting the owner's decision and review |
+| V5 M3 | Home and game management | Implemented with documented limitations; conditionally approved for development progression only; the owner's review is open |
 | V4 M6 | Scope not set | **Not started**, deferred by the owner |
 
 V4 development is concluded, with documented gaps and open verification. V5 (consumer experience and product redesign) has an audit, an architecture, an application shell with a design system, and finished Home and My Games pages. The other new pages are transitional, and the owner has not reviewed the look yet.
